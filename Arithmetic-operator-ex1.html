@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul {
+            list-style: none;
+        }
+    </style>
+    <script>
+        function SubmitClick(){
+            var courseName = "";
+            var totalFee = 0;
+            var lblMsg = document.getElementById("lblMsg");
+            var courseCheckboxes = document.getElementsByName("Course");
+            for(var checkbox of courseCheckboxes){
+                if(checkbox.checked){
+                    courseName += checkbox.id + "<br>";
+                    totalFee += parseInt(checkbox.value);
+                }
+            }
+            lblMsg.innerHTML = `<h2>Selected Courses</h2>${courseName}<h2>Total Amount</h2>${totalFee}`;
+        }
+    </script>
+</head>
+<body>
+    <ul>
+        <li><input type="checkbox" id="Java" name="Course" value="3000">Java</li>
+        <li><input type="checkbox" id="NodeJs" name="Course" value="2000">Node JS</li>
+        <li><input type="checkbox" id="JavaScript" name="Course" value="1500">JavaScript</li>
+        <li><input type="checkbox" id="Python" name="Course" value="4000">Python</li>
+    </ul>
+    <button onclick="SubmitClick()">Submit</button>
+    <p id="lblMsg"></p>
+</body>
+</html>

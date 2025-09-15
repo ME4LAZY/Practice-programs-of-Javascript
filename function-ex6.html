@@ -1,0 +1,16 @@
+<script>
+    function VerifyPassword(password,success,failure){
+        if(password==="admin"){
+            success('Login Success..');
+        }else {
+            failure('Invalid Password..');
+        }
+    }
+    VerifyPassword(prompt("Enter Password"),
+    function(response){
+        document.write(response);
+    },
+    function(error){
+        document.write(error);
+    })
+</script>

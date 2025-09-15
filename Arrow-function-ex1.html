@@ -1,0 +1,9 @@
+<script>
+    fetch('https://fakestoreapi.com/products')
+    .then(response=>response.json())
+    .then(products=>{
+        products.map(product=>{
+            document.write(`${product.title}-${product.price}<br>`);
+        })
+    })
+</script>

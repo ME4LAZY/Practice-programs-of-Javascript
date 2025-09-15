@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script>
+        function RegisterClick(){
+            document.getElementById("lblName").textContent = document.getElementById("txtName").value;
+            document.getElementById("lblDate").innerHTML = document.getElementById("txtDate").value
+            document.getElementById("lblDays").textContent = document.getElementById("txtDays").value;
+            document.getElementById("lblPersons").textContent = document.getElementById("txtPersons").value;
+            document.getElementById("lblRoom").innerHTML
+
+            var roomName = "";
+            var romeCost = 0;
+
+            var amenitiesName = "";
+            var amenitiesCost = 0;
+ 
+            var lblDelux = document.getElementById("lblDelux");
+            var lblSuite = document.getElementById("lblSuite");
+
+            if(lblDelux.checked){
+                roomName = lblDelux.value;
+                romeCost = 2500;
+            }
+
+            if(lblSuite.checked){
+                roomName = lblSuite.value;
+                romeCost = 4000;
+            }
+
+            var lblAc = document.getElementById("lblAc");
+            var lblLocker = document.getElementById("lblLocker");
+
+            if(lblAc.checked){
+                amenitiesName += lblAc.value + "<br>";
+                amenitiesCost = 1000;
+                romeCost += amenitiesCost;
+
+            }
+            
+            if(lblLocker.checked){
+                amenitiesName += lblLocker.value + "<br>";
+                amenitiesCost = 600;
+                romeCost += amenitiesCost;
+            }
+        }
+    </script>
+</head>
+<body class="container-fluid">
+    <header>
+        <div class="d-flex justify-content-center align-content-center border border-black border-2 rounded-1 p-2 mt-1">
+            <h2>Hotel Registration Form</h2>
+        </div>
+    </header>
+    <section>
+        <div class="accordion" id="HotelReg">
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <button class="btn btn-dark w-100 mt-2 p-2" data-bs-toggle="collapse" data-bs-target="#Customer">Customer Info</button>
+                </div>
+                <div class="accordion-collapse show collapse border border-black border-2 rounded-1 mt-1" id="Customer" data-bs-parent="#HotelReg">
+                   <div class="accordion-body">
+                        <dl>
+                            <dt>Customer Name</dt>
+                            <dd><input type="text" class="form-control" id="txtName"></dd>
+                            <dt>Check in Date</dt>
+                            <dd><input type="date" class="form-control" id="txtDate"></dd>
+                            <dt>Total No of Days</dt>
+                            <dd><input type="number" class="form-control" id="txtDays"></dd>
+                            <dt>Total No of Persons</dt>
+                            <dd><input type="number" class="form-control" id="txtPersons"></dd>
+                        </dl>
+                   </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <button class="btn btn-dark bg-dark text-white w-100 mt-1 p-2" data-bs-target="#SelectRoom" data-bs-toggle="collapse">Select Room Type</button>
+                </div>
+                <div class="accordion-collapse collapse border border-black border-2 rounded-1 mt-1" id="SelectRoom" data-bs-parent="#HotelReg">
+                    <div class="accordion-body">
+                        <div class="row">
+                            <div class="col">
+                                <img src="" width="40%">
+                                <h5><input type="radio" id="lblDelux" class="form-check-input" name="SelectRoom" value="Delux Room">Delux Room</h5>
+                            </div>
+                            <div class="col">
+                                <img src="" width="40%">
+                                <h5><input type="radio" id="lblSuite" class="form-check-input" name="SelectRoom" value="Suite Room">Suite Room</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <button class="btn btn-dark bg-dark text-white w-100 mt-1 p-2" data-bs-target="#Amenities" data-bs-toggle="collapse">Select Amenities</button>
+                </div>
+                <div class="accordion-collapse collapse border border-black border-2 rounded-1 mt-1" id="Amenities" data-bs-parent="#HotelReg">
+                    <div class="accordion-body">
+                        <div class="row">
+                            <div class="col">
+                                <img src="" width="40%">
+                                <h5><input type="radio" id="lblAc" class="form-check-input" name="Amenities"value="Select Amenities">A/C</h5>
+                            </div>
+                            <div class="col">
+                                <img src="" width="40%">
+                                <h5><input type="radio" id="lblLocker" class="form-check-input" name="Amenities" value="Select Amenities">Locker</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>    
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <button class="btn btn-dark bg-dark text-white w-100 mt-1 p-2" data-bs-target="#Advance" data-bs-toggle="collapse">Advance Amount</button>
+                </div>
+                <div class="accordion-collapse collapse border border-2 border-black rounded-1 mt-1" id="Advance" data-bs-parent="#HotelReg">
+                    <div class="accordion-body">
+                        <dl class="d-flex justify-content-center">
+                            <dt>Advance Amount</dt>
+                            <dd class="mx-2"><input type="number"></dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center align-content-center">
+            <button class="btn btn-dark mt-2" onclick="RegisterClick()" data-bs-target="#Register" data-bs-toggle="modal">Register</button>
+        </div>
+        <div class="modal fade" id="Register">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>Your bill Summary</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col">
+                                <img src="" width="100%" height="200" id="">
+                            </div>
+                            <div class="col">
+                                <dl class="row">
+                                    <dt class="col-6">Customer Name</dt>
+                                    <dd class="col-6" id="lblName"></dd>
+                                    <dt class="col-6">Check in Date</dt>
+                                    <dd class="col-6" id="lblDate"></dd>
+                                    <dt class="col-6">Total No of Days</dt>
+                                    <dd class="col-6" id="lblDays"></dd>
+                                    <dt class="col-6">Total No of Persons</dt>
+                                    <dd class="col-6" id="lblPersons"></dd>
+                                    <dt class="col-6">Room Type</dt>
+                                    <dd class="col-6" id="lblRoom"></dd>
+                                    <dt class="col-6">Amenities</dt>
+                                    <dd class="col-6" id="lblAmenities"></dd>
+                                    <dt class="col-6">Advance Amount</dt>
+                                    <dd class="col-6" id="lblAdvance"></dd>
+                                    <dt class="col-6">Balance Amount</dt>
+                                    <dd class="col-6" id="lblBalance"></dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-dark" data-bs-dismiss="modal"> OK </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function Copy(){
+            document.getElementById("status").innerHTML = "Copied..";
+        }
+        function Blur(){
+            document.getElementById("status").innerHTML = "";
+        }
+        function Focus(){
+            document.getElementById("msg").innerHTML = "Paste Not Allowed";
+        }
+        function BlurVerify(){
+            document.getElementById("msg").innerHTML = "";
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Your Account</dt>
+        <dd><input type="text" oncopy="Copy()" onblur="Blur()"></dd>
+        <dd id="status"></dd>
+        <dt>Verify Account</dt>
+        <dd><input type="text" onfocus="Focus()" onblur="BlurVerify()" onpaste="return false"></dd>
+        <dd id="msg"></dd>
+    </dl>
+</body>
+</html>

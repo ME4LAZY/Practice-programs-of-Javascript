@@ -1,0 +1,11 @@
+<script>
+    fetch('https://fakestoreapi.com/products')
+    .then(async function(response){
+        return await response.json();
+    })
+    .then(function(products){
+        products.map(async function(product){
+            document.write(`${await product.title}<br>`);
+        })
+    })
+</script>

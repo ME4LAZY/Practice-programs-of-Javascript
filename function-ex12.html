@@ -1,0 +1,17 @@
+<script>
+    function Details(password,success,failure){
+        if(password==="admin"){
+            return success('Login Success');
+        } else{
+            return failure("Invalid Password");
+        }
+    }
+    document.write(Details(prompt("Enter Password"),
+    function(msg){
+        return msg;
+    },
+    function(error){
+        return error;
+    }
+    ));
+</script>

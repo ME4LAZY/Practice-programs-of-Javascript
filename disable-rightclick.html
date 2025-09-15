@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function OpenImage(){
+            window.open('../public/images/women-fashion.jpg','Fashion','width=400 height=400');
+        }
+        document.oncontextmenu = ()=>{
+            alert('Right Click not allowed');
+            return false;
+        }
+        document.onselect = ()=> false;
+    </script>
+</head>
+<body>
+    <h1>Right Click Disabled</h1>
+    <img ondblclick="OpenImage()" src="../public/images/women-fashion.jpg" width="100" height="100">
+    <p>Double Click to view large</p>
+</body>
+</html>

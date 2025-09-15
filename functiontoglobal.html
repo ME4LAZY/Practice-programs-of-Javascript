@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        "use strict";
+        var x = 10;
+        const y = 20;
+        let z = 30;
+        
+        function f1() {
+            window.a = 40;
+            document.write("F1 x=" + x + "<br>");
+            document.write("F1 y=" + y + "<br>");
+            document.write("F1 z=" + z + "<br>");
+            document.write("F1 a=" + a + "<br>");
+        }
+        function f2() {
+            document.write("F2 x=" + x + "<br>");
+            document.write("F2 y=" + y + "<br>");
+            document.write("F2 z=" + z + "<br>");
+            document.write("F2 a=" + a + "<br>"); 
+        }
+        f1();
+        f2();
+    </script>
+<body>
+    
+</body>
+</html>

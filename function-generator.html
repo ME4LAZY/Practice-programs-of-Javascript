@@ -1,0 +1,11 @@
+<script>
+    function* GetData(){
+        yield 10,
+        yield "A",
+        yield["Delhi","Hyd"]
+    }
+    let obj = GetData();
+    console.log(obj.next().value);
+    console.log(obj.next().value);
+    console.log(obj.next().value);
+</script>

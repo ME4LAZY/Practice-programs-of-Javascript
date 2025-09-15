@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript">
+        function bodyload()
+        {
+            document.getElementById("poster").src="../public/images/kids-fashion.jpg";
+            document.getElementById("btnLogin").value= "Login";
+            document.getElementById("btnRegister").value= "Register"
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <div>
+        <img width="200" height="200" id="poster">
+    </div>
+    <div>
+        <form name="frmRegister">
+                <h3>Register</h3>
+                User Name: <input type="text"> <input type="button" id="btnRegister">
+        </form>
+        <form name="frmLogin">
+            <h3>Login</h3>
+            Email: <input type="email"> OTP: <input type="text" size="4"> <input id="btnLogin" type="button">
+        </form>
+    </div>
+</body>
+</html>

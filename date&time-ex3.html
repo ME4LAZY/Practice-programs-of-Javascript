@@ -1,0 +1,11 @@
+<script>
+    var departure = new Date();
+
+    departure.setDate(21);
+    departure.setMonth(3);
+
+    var weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Saturday"];
+    var months = ["January", "February", "March", "April","May", "June", "July", "August", "September", "October", "November", "December"];
+    departure.getYear();
+    document.write(`${weekdays[departure.getDay()]}, ${months[departure.getMonth()]} ${departure.getDate()}-${departure.getFullYear()}`)
+</script>

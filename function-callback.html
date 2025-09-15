@@ -1,0 +1,22 @@
+<script>
+    function FetchAPI(url,success,failure){
+        if(url==="fakestoreapi"){
+            success([{Name:"TV"},{Name:'Mobile'}]);
+        }else{
+            failure(`Unable to Fetch data-Invalid URL`);
+        }
+    }
+    FetchAPI(
+        prompt("Enter URL"),
+        function(response){
+            for(var item of response){
+                Object.keys(item).map(function(key){
+                    document.write(`${key}: ${item[key]}<br>`);
+                })
+            }
+        },
+        function(error){
+            document.write(error);
+        }
+    )
+</script>

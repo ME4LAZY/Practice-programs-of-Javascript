@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function ButtonClick(){
+            var img = document.createElement("img");
+            img.src = "../public/images/women-fashion.jpg";
+            img.width = "300";
+            img.height = "300";
+            document.getElementById("container").appendChild(img);
+        }
+    </script>
+</head>
+<body>
+    <button onclick="ButtonClick()">Your Profile Photo</button>
+    <br>
+    <div id="container">
+        
+    </div>
+</body>
+</html>

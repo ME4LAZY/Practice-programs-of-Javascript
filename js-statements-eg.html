@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var user = {
+            Card: "5555444466667890",
+            Cvv: "432",
+            Expiry:"2026"
+        }
+        function VerifyCard(){
+            var card = document.getElementById("txtCard").value;
+            if(card===user.Card){
+                document.getElementById("txtCvv").disabled=false;
+            }
+        }
+        function VerifyCvv(){
+            var cvv = document.getElementById("txtCvv").value;
+            if(cvv===user.Cvv){
+                document.getElementById("lstExpiry").disabled=false;
+            }
+        }
+        function VerifyExpiry(){
+            var expiry = document.getElementById("lstExpiry").value;
+            if(expiry===user.Expiry){
+                document.querySelector("button").disabled=false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <dl>
+        <dt>Card Number</dt>
+        <dd><input type="text" id="txtCard" onblur="VerifyCard()"></dd>
+        <dt>CVV</dt>
+        <dd><input type="text" disabled id="txtCvv" onblur="VerifyCvv()" size="3"></dd>
+        <dt>Expiry</dt>
+        <dd>
+            <select id="lstExpiry" disabled onchange="VerifyExpiry()">
+                <option>Select Expiry</option>
+                <option>2025</option>
+                <option>2026</option>
+                <option>2027</option>
+            </select>
+        </dd>
+    </dl>
+    <button disabled>Pay</button>
+</body>
+</html>

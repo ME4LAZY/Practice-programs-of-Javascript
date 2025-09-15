@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function Details(obj,...product){
+            var [id,name,price,cities,rating] = product;
+            document.write(`id=${id}<br> Name=${name}<br> Price=${price}<br> Cities=${cities}<br> Rating=${rating.rate}`);
+            console.log(`Button id=${obj.id}`);
+        }
+    </script>
+</head>
+<body>
+    <button id="btnProduct" onclick="Details(this,1,'TV',56000.44,['Delhi','Hyd'],{rate:4.3})">Product</button>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<script>
+    function Details(name ="TV",price=59000){
+        if(arguments.length===0){
+            document.write(`Invalid - Please provide name & price`);
+        }else if(arguments.length===1){
+            document.write(`Name = ${name}`);
+        }else if(arguments===2){
+            document.write(`Name = ${name}<br>Price = ${price}`);
+        }
+    }
+    Details("TV",590000);
+</script>

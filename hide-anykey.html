@@ -1,0 +1,14 @@
+<script>
+    var Id = Symbol();
+
+    var product = {
+        [Id]:101,
+        Name: "Samsung Tv",
+        Price: 45500.44,
+        Stock: true,
+    }
+    Object.keys(product).map(function(key){
+        document.write(key + "<br>");
+    });
+    document.write(`Product id = ${product[Id]}`);
+</script>

@@ -1,0 +1,11 @@
+<script>
+    function Multiply(n,m=1,tableString = ""){
+        if(m>10){
+            return tableString;
+        }else{
+            const  result = (`${n} x ${m} = ${n*m}<br>`);
+            return Multiply(n,m+1,tableString + result)
+        }
+    }
+    document.write(`multiplication table of 6 is <br>${Multiply(6)}`);
+</script>

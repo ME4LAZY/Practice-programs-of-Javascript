@@ -1,0 +1,12 @@
+<script>
+    async function GetData() {
+        return await [
+            {Name:'TV'},
+            {Name:'Mobile',Price:56000,Stock:true},
+            {Name:'Watch'}
+        ];
+    }
+    GetData().then(function(response){
+        console.log(response);
+    })
+</script>

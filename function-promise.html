@@ -1,0 +1,35 @@
+<script>
+    var fetchAPI = new Promise(function(resolve,reject){
+
+        var url = prompt("Enter URL");
+
+        if(url==="fakestoreapi"){
+            resolve([{Name:"TV"},{Name:"Mobile"}]);   
+        }else{
+            reject(`Unable to Fetch Data - Invalid URL`);
+        }
+    });
+    
+    fetchAPI
+    .then(function(response){
+        for(var item of response){
+            Object.keys(item).map(function(key){
+                document.write(`${key}:${item[key]}<br>`);
+            })
+        }
+    })
+    .then(function(){
+        var now = new Date();
+        console.log(`Data Fetched Successfully..` + now.getMilliseconds());
+    })
+    .then(function(){
+        var now = new Date();
+        console.log(`Data is ready to display` + now.getMilliseconds());
+    })
+    .catch(function(error){
+        document.write(error);
+    })
+    .finally(function(){
+        document.write(`<h4>End of Fetch</h>`);
+    })
+</script>

@@ -1,0 +1,11 @@
+<script>
+    function Details(){
+        return function(a,b){
+            return a + b;
+        }
+    }
+    function Print(){
+        document.write(`Addition = ${Details()(59,62)}`);
+    }
+    Print();
+</script>

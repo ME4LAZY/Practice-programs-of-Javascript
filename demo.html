@@ -1,0 +1,54 @@
+ function billClick(){
+            document.getElementById("lblName").textContent = document.getElementById("txtName").value;
+            document.getElementById("lblDate").textContent = document.getElementById("txtDate").value;
+            var checkInDay = parseInt(document.getElementById("txtDay").value);
+            var person= parseInt(document.getElementById("txtPerson").value);
+            var advanceAmount = parseInt(document.getElementById("txtAdvAmount").value);
+           
+            var roomName = '';
+            var roomCost = 0;
+
+            var amenitiesName = '';
+            var amenitiesCost = 0;
+
+            var optDelux = document.getElementById("optDelux");
+            var optSuite = document.getElementById("optSuite");
+
+            if(optDelux.checked){
+                roomName = optDelux.value;
+                roomCost = ((2000*person)*checkInDay);
+            }
+
+            if(optSuite.checked){
+                roomName = optSuite.value;
+                roomCost = ((3500*person)*checkInDay);
+            }
+
+            var optAc = document.getElementById("optAc");
+            var optLocker = document.getElementById("optLocker");
+
+            if(optAc.checked){
+                amenitiesName += optAc.value + "<br>";
+                amenitiesCost = (1000*person)*checkInDay;
+                roomCost += amenitiesCost;
+            }
+
+            if(optLocker.checked){
+                amenitiesName += optLocker.value + "<br>";
+                amenitiesCost = (500*person)*checkInDay;
+                roomCost += amenitiesCost;
+            }
+
+            if(person > 2){
+                roomCost += (1000*checkInDay*(person-2));
+            }
+
+
+            document.getElementById("lblDay").textContent = checkInDay;
+            document.getElementById("lblPerson").textContent = person;
+            document.getElementById("lblRoom").innerHTML = roomName;
+            document.getElementById("lblAmenities").innerHTML = amenitiesName;
+            document.getElementById("lblTotal").innerHTML = roomCost.toLocaleString('en-in',{style:'currency',currency:'INR'});
+            document.getElementById("lblAdvAmount").textContent = advanceAmount.toLocaleString('en-in',{style:'currency',currency:'INR'});
+            document.getElementById("lblBalAmount").innerHTML = (roomCost-advanceAmount).toLocaleString('en-in',{style:'currency',currency:'INR'});
+        }

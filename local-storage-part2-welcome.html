@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    <script>
+        function bodyload(){
+            if(localStorage.getItem("username")===null){
+                location.href = "./local-storage-part1-login.html";
+            } else{
+                document.querySelector("p").innerHTML = `Hello ! ${localStorage.getItem("username")}`;
+            }
+        }
+        function SignoutClick(){
+            localStorage.removeItem("username");
+            location.href = "./local-storage-part1-login.html";
+        }
+    </script>
+</head>
+<body onload="bodyload()">
+    <h2>Welcome <button onclick="SignoutClick()">Signout</button></h2>
+    <p></p>
+</body>
+</html>

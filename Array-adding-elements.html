@@ -1,0 +1,22 @@
+<script>
+    var categories = ["Electronics","Fashion"];
+    categories.splice(1,0,"Footwear");
+
+    categories.map(function(category,index){
+        document.write(`[${index}] ${category}<br>`);
+    })
+
+    var categories = ["Electronics","Fashion"];
+    categories.push("Footwear");
+
+    categories.map(function(category,index){
+        document.write(`[${index}] ${category}<br>`);
+    })
+
+    var categories = ["Electronics","Fashion"];
+    categories.unshift("Footwear");
+
+    categories.map(function(category,index){
+        document.write(`[${index}] ${category}<br>`);
+    })
+</script>

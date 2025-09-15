@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <script>
+        function Player(obj,e){
+            console.log(`Button Name=${obj.name}\n ClassName=${obj.className}\n X=${e.clientX}\n CtrlKey=${e.ctrlKey}`);
+        }
+    </script>
+</head>
+<body>
+    <button name="Play" onclick="Player(this,event)" class="bi bi-play"></button>
+    <button name="Pause" onclick="Player(this,event)" class="bi bi-pause"></button>
+    <button name="Stop" onclick="Player(this,event)" class="bi bi-stop"></button>
+</body>
+</html>
